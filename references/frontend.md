@@ -1,0 +1,15 @@
+# Frontend (gejala -> perbaikan -> risiko)
+- LCP gambar besar -> WebP/AVIF, ukuran sesuai tampilan (srcset) -> sediakan fallback bila perlu
+- LCP gambar telat dimuat -> jangan lazy, beri fetchpriority="high" -> jangan dipakai di banyak gambar
+- Gambar bawah layar membebani -> loading="lazy" -> jangan untuk gambar LCP
+- CLS -> width/height pada media, skeleton mirip layout akhir -> skeleton beda bentuk memperburuk
+- JS besar / TBT tinggi -> code splitting, buang dependency tak terpakai -> tes ulang fitur
+- INP jelek -> pecah long task, kurangi re-render -> jangan over-memoize
+- Script pihak ketiga memblokir -> defer/async atau muat belakangan -> data analytics bisa berkurang
+- Font memblokir -> self-host, batasi weight, font-display: swap -> teks bisa berganti bentuk
+- File statis lambat -> Brotli/Gzip, cache panjang + hash nama file, CDN -> tanpa hash, user dapat file lama
+- Search menembak tiap ketikan -> debounce ~300 ms -> rendah
+- List ribuan item -> paginasi; virtualize jika perlu -> virtualize merusak Ctrl+F dan aksesibilitas
+- Aksi terasa lambat -> optimistic UI + rollback -> dilarang untuk uang
+- Jawaban AI lama -> streaming -> tangani stream putus
+- Halaman publik butuh SEO -> SSR/SSG -> kompleksitas naik
